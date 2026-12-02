@@ -8,9 +8,7 @@ import 'user.dart';
 import 'user_repository.dart';
 import 'users_cache.dart';
 
-/// The real repository: ApiClient for the wire, UsersCache for offline.
-/// This is the trust boundary: a broken server contract becomes a
-/// BadResponseException here (see _parse), never a crash in the UI.
+
 class HttpUserRepository implements UserRepository {
   HttpUserRepository(this._api, this._cache);
 

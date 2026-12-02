@@ -38,10 +38,7 @@ void main() {
     test('SocketException → NoConnectionException', () async {
       final repo = repoWith((_) async => throw const SocketException('down'));
 
-      await expectLater(
-        repo.getById(1),
-        throwsA(isA<NoConnectionException>()),
-      );
+      await expectLater(repo.getById(1), throwsA(isA<NoConnectionException>()));
     });
   });
 

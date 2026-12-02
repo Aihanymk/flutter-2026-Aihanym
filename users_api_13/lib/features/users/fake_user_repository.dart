@@ -2,21 +2,13 @@ import '../../core/api/api_exception.dart';
 import 'user.dart';
 import 'user_repository.dart';
 
-/// Two users built in Dart: no network, no disk, no clock (unless [delay]).
-///
-/// It lives in lib/ so main.dart can switch to it (demo mode);
-/// test/fakes/fake_user_repository.dart re-exports it for the tests.
 class FakeUserRepository implements UserRepository {
   FakeUserRepository({this.fail = false, this.delay = Duration.zero});
 
-  /// When true every call throws [NoConnectionException].
   final bool fail;
 
-  /// Lets a widget test see the loading state between a tap and the result.
   final Duration delay;
 
-  // Same shape as the real API. Level 5 plants the bug here:
-  // change '-37.3159' to -37.3159 (a number) and run the app.
   static final List<Map<String, dynamic>> _seed = [
     {
       'id': 1,
@@ -59,7 +51,6 @@ class FakeUserRepository implements UserRepository {
   ];
 
   Future<void> _wait() async {
-    // No timer at all when delay is zero: unit tests stay instant.
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     if (fail) throw const NoConnectionException();
   }

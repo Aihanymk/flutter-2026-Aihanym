@@ -6,7 +6,6 @@ import 'offline.dart';
 import 'request_rejected.dart';
 import 'server_error.dart';
 
-/// One exhaustive switch over the sealed ApiException → the right view.
 class UsersErrorView extends StatelessWidget {
   const UsersErrorView({super.key, required this.error, required this.onRetry});
 

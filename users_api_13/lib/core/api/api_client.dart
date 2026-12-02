@@ -11,17 +11,14 @@ import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
 class ApiClient {
-  /// [client] is optional: main.dart passes nothing and gets a real
-  /// IOClient; tests pass a MockClient from package:http/testing.
   ApiClient(
     this._store, {
     http.Client? client,
     this.host = 'jsonplaceholder.typicode.com',
   }) : _client = client ?? _defaultClient();
 
-  static http.Client _defaultClient() => IOClient(
-    HttpClient()..connectionTimeout = const Duration(seconds: 10),
-  );
+  static http.Client _defaultClient() =>
+      IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 10));
 
   final http.Client _client;
   final SecureStore _store;

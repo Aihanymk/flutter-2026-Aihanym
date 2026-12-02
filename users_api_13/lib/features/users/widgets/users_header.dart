@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// "10 users" / "1 user in Gwenborough".
 class UsersHeader extends StatelessWidget {
   const UsersHeader({super.key, required this.count, this.city});
 

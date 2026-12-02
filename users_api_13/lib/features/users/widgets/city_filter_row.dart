@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// "All" + one chip per city. The choice is stored by SettingsModel.
 class CityFilterRow extends StatelessWidget {
   const CityFilterRow({
     super.key,

@@ -14,8 +14,6 @@ import 'widgets/users_empty_view.dart';
 import 'widgets/users_error_view.dart';
 import 'widgets/users_header.dart';
 
-/// Watches the models and picks which piece to show.
-/// Every piece is its own widget, so build() stays short.
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
 
@@ -73,7 +71,7 @@ class UsersScreen extends StatelessWidget {
     );
   }
 
-  static void _push(BuildContext context, Widget screen) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => screen));
+  static void _push(BuildContext context, Widget screen) =>
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => screen));
 }
