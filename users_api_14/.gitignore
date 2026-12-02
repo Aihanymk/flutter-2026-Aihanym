@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Release secrets and artefacts: never committed
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+releases/
