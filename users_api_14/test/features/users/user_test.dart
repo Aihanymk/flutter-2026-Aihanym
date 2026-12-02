@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:users_api_14/features/users/user.dart';
+import 'package:users_app/features/users/user.dart';
 
 import '../../fixtures/user1_json.dart';
 

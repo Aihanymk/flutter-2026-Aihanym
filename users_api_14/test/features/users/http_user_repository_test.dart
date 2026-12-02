@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:users_api_14/core/api/api_client.dart';
-import 'package:users_api_14/core/api/api_exception.dart';
-import 'package:users_api_14/features/users/http_user_repository.dart';
-import 'package:users_api_14/features/users/users_cache.dart';
+import 'package:users_app/core/api/api_client.dart';
+import 'package:users_app/core/api/api_exception.dart';
+import 'package:users_app/features/users/http_user_repository.dart';
+import 'package:users_app/features/users/users_cache.dart';
 
 import '../../fakes/fake_secure_store.dart';
 import '../../fixtures/user1_json.dart';

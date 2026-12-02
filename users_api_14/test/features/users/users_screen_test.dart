@@ -6,9 +6,9 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:users_api_14/features/settings/settings_model.dart';
-import 'package:users_api_14/features/users/users_model.dart';
-import 'package:users_api_14/features/users/users_screen.dart';
+import 'package:users_app/features/settings/settings_model.dart';
+import 'package:users_app/features/users/users_model.dart';
+import 'package:users_app/features/users/users_screen.dart';
 
 import '../../fakes/fake_user_repository.dart';
 
