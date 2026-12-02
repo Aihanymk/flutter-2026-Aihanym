@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/api/api_exception.dart';
 import '../profile/profile_screen.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'users_model.dart';
-import 'widgets/generic_error.dart';
 import 'widgets/loading_view.dart';
-import 'widgets/offline.dart';
-import 'widgets/request_rejected.dart';
-import 'widgets/server_error.dart';
 import 'widgets/stale_banner.dart';
 import 'widgets/user_list.dart';
+import 'widgets/users_error_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -56,13 +52,10 @@ class UsersScreen extends StatelessWidget {
   Widget _body(UsersModel m, String? city) {
     if (m.loading && m.items.isEmpty) return const LoadingView();
 
-    return switch (m.error) {
-      null => _content(m, city),
-      NoConnectionException() => Offline(onRetry: m.load),
-      NotFoundException() || UnauthorizedException() => const RequestRejected(),
-      ServerException(:final status) => ServerError(status, onRetry: m.load),
-      BadResponseException(:final detail) => GenericError(detail: detail),
-    };
+    if (m.error case final error?) {
+      return UsersErrorView(error: error, onRetry: m.load);
+    }
+    return _content(m, city);
   }
 
   Widget _content(UsersModel m, String? city) {
