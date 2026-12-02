@@ -25,7 +25,7 @@ class ApiClient {
 
   final http.Client _client;
   final SecureStore _store;
-  final String host;
+  String host;
 
   Future<Map<String, String>> _headers() async => {
     'Accept': 'application/json',

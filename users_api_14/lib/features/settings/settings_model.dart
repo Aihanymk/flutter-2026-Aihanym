@@ -7,16 +7,19 @@ class SettingsModel extends ChangeNotifier {
     required this._dark,
     required this._city,
     required this._avatarPath,
-  });
+    String? devHost,
+  }) : _devHost = devHost;
 
   final SharedPreferencesAsync _prefs;
   bool _dark;
   String? _city;
   String? _avatarPath;
+  String? _devHost;
 
   bool get dark => _dark;
   String? get city => _city;
   String? get avatarPath => _avatarPath;
+  String? get devHost => _devHost;
 
   Future<void> setDark(bool v) async {
     _dark = v;
@@ -41,6 +44,16 @@ class SettingsModel extends ChangeNotifier {
       await _prefs.remove('avatarPath');
     } else {
       await _prefs.setString('avatarPath', p);
+    }
+  }
+
+  Future<void> setDevHost(String? host) async {
+    _devHost = host;
+    notifyListeners();
+    if (host == null) {
+      await _prefs.remove('devApiHost');
+    } else {
+      await _prefs.setString('devApiHost', host);
     }
   }
 }

@@ -25,11 +25,21 @@ Future<void> main() async {
   final dark = await prefs.getBool('darkMode') ?? false;
   final city = await prefs.getString('cityFilter');
   final avatarPath = await prefs.getString('avatarPath');
+  final devHost = await prefs.getString('devApiHost');
 
   final store = SecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient(store, host: Env.host);
+  final settings = SettingsModel(
+    prefs,
+    dark: dark,
+    city: city,
+    avatarPath: avatarPath,
+    devHost: devHost,
+  );
+
+  final api = ApiClient(store, host: Env.effectiveHost(devHost));
+  settings.addListener(() => api.host = Env.effectiveHost(settings.devHost));
   final UserRepository repo = Env.useFakes
       ? FakeUserRepository()
       : HttpUserRepository(api, UsersCache());
@@ -37,14 +47,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => SettingsModel(
-            prefs,
-            dark: dark,
-            city: city,
-            avatarPath: avatarPath,
-          ),
-        ),
+        ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
         ChangeNotifierProvider(
           create: (_) {

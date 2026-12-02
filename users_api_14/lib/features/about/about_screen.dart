@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/env.dart';
+import '../settings/settings_model.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -22,7 +24,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const host = Env.host;
+    final host = Env.effectiveHost(context.watch<SettingsModel>().devHost);
     return Scaffold(
       appBar: AppBar(title: const Text('About')),
       body: FutureBuilder<PackageInfo>(
@@ -54,9 +56,9 @@ class _AboutScreenState extends State<AboutScreen> {
                 title: Text('Environment'),
                 subtitle: Text(Env.name),
               ),
-              const ListTile(
-                leading: Icon(Icons.dns_outlined),
-                title: Text('API host'),
+              ListTile(
+                leading: const Icon(Icons.dns_outlined),
+                title: const Text('API host'),
                 subtitle: Text(host),
               ),
               ListTile(

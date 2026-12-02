@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 abstract final class Env {
   static const host = String.fromEnvironment(
     'API_HOST',
@@ -7,4 +9,7 @@ abstract final class Env {
   static const useFakes = bool.fromEnvironment('USE_FAKES');
 
   static const name = String.fromEnvironment('ENV', defaultValue: 'local');
+
+  static String effectiveHost(String? devHost) =>
+      kDebugMode && devHost != null && devHost.isNotEmpty ? devHost : host;
 }
