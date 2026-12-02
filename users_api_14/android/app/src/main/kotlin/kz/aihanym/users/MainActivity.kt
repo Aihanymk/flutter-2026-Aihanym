@@ -1,4 +1,4 @@
-package com.example.users_api_12
+package kz.aihanym.users
 
 import io.flutter.embedding.android.FlutterActivity
 
