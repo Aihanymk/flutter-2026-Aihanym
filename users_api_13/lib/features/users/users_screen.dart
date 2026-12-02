@@ -6,8 +6,6 @@ import '../profile/profile_screen.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
-import 'user.dart';
-import 'user_detail_screen.dart';
 import 'users_model.dart';
 import 'widgets/generic_error.dart';
 import 'widgets/loading_view.dart';
@@ -15,6 +13,7 @@ import 'widgets/offline.dart';
 import 'widgets/request_rejected.dart';
 import 'widgets/server_error.dart';
 import 'widgets/stale_banner.dart';
+import 'widgets/user_list.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -78,38 +77,6 @@ class UsersScreen extends StatelessWidget {
         if (m.fromCache) StaleBanner(onRetry: m.load),
         Expanded(child: UserList(shown)),
       ],
-    );
-  }
-}
-
-class UserList extends StatelessWidget {
-  const UserList(this.users, {super.key});
-
-  final List<User> users;
-
-  @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: context.read<UsersModel>().load,
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        itemCount: users.length,
-        separatorBuilder: (context, index) => const Divider(height: 1),
-        itemBuilder: (context, i) {
-          final u = users[i];
-          return ListTile(
-            title: Text(u.name),
-            subtitle: Text('${u.email}\n${u.address.city}'),
-            isThreeLine: true,
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => UserDetailScreen(user: u),
-              ),
-            ),
-          );
-        },
-      ),
     );
   }
 }
