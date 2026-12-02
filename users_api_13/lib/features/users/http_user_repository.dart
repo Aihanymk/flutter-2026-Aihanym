@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:http/http.dart' as http;
 
 import '../../core/api/api_client.dart';
@@ -67,7 +69,9 @@ class HttpUserRepository implements UserRepository {
   T _parse<T>(String what, T Function() build) {
     try {
       return build();
-    } on TypeError catch (e) {
+    } on TypeError catch (e, st) {
+      // #0 of the trace is inside fromJson; the decision is made here.
+      log('$what: contract broken', name: 'users', error: e, stackTrace: st);
       throw BadResponseException('$what: $e');
     } on FormatException catch (e) {
       throw BadResponseException('$what: $e');
