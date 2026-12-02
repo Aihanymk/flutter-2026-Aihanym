@@ -11,7 +11,11 @@ http_leaks=$(grep -rl "package:http" lib/ | grep -v -e core/api -e _repository.d
 # 2. Models, repositories and core/api never import Material (no UI below screens).
 ui_leaks=$(grep -rl "package:flutter/material" lib/ | grep -e _model.dart -e _repository.dart -e core/api)
 
+# 3. Build-time configuration is read in one place only.
+env_leaks=$(grep -rl "fromEnvironment" lib/ | grep -v core/env.dart)
+
 status=0
 [ -n "$http_leaks" ] && { echo "$http_leaks"; status=1; }
 [ -n "$ui_leaks" ] && { echo "$ui_leaks"; status=1; }
+[ -n "$env_leaks" ] && { echo "$env_leaks"; status=1; }
 exit $status
