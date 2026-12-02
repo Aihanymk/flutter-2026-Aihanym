@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../user.dart';
 import '../user_detail_screen.dart';
 import '../users_model.dart';
+import 'user_tile.dart';
 
 class UserList extends StatelessWidget {
   const UserList(this.users, {super.key});
@@ -18,20 +19,14 @@ class UserList extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         itemCount: users.length,
         separatorBuilder: (context, index) => const Divider(height: 1),
-        itemBuilder: (context, i) {
-          final u = users[i];
-          return ListTile(
-            title: Text(u.name),
-            subtitle: Text('${u.email}\n${u.address.city}'),
-            isThreeLine: true,
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => UserDetailScreen(user: u),
-              ),
+        itemBuilder: (context, i) => UserTile(
+          user: users[i],
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => UserDetailScreen(user: users[i]),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
