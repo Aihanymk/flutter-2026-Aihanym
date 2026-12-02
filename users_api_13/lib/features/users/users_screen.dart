@@ -6,18 +6,48 @@ import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'users_model.dart';
+import 'widgets/city_filter_row.dart';
 import 'widgets/loading_view.dart';
 import 'widgets/stale_banner.dart';
 import 'widgets/user_list.dart';
+import 'widgets/users_empty_view.dart';
 import 'widgets/users_error_view.dart';
+import 'widgets/users_header.dart';
 
+/// Watches the models and picks which piece to show.
+/// Every piece is its own widget, so build() stays short.
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final m = context.watch<UsersModel>();
-    final city = context.watch<SettingsModel>().city;
+    final settings = context.watch<SettingsModel>();
+    final city = m.cities.contains(settings.city) ? settings.city : null;
+    final shown = m.visibleIn(city);
+
+    final Widget body;
+    if (m.loading && m.items.isEmpty) {
+      body = const LoadingView();
+    } else if (m.error case final error?) {
+      body = UsersErrorView(error: error, onRetry: m.load);
+    } else {
+      body = Column(
+        children: [
+          if (m.fromCache) StaleBanner(onRetry: m.load),
+          UsersHeader(count: shown.length, city: city),
+          CityFilterRow(
+            cities: m.cities,
+            selected: city,
+            onSelected: settings.setCity,
+          ),
+          Expanded(
+            child: shown.isEmpty ? const UsersEmptyView() : UserList(shown),
+          ),
+        ],
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Users'),
@@ -25,46 +55,25 @@ class UsersScreen extends StatelessWidget {
           IconButton(
             tooltip: 'Profile',
             icon: const Icon(Icons.account_circle),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-            ),
+            onPressed: () => _push(context, const ProfileScreen()),
           ),
           IconButton(
             tooltip: 'Settings',
             icon: const Icon(Icons.settings),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
+            onPressed: () => _push(context, const SettingsScreen()),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'New user',
-        onPressed: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const NewUserScreen())),
+        onPressed: () => _push(context, const NewUserScreen()),
         child: const Icon(Icons.person_add),
       ),
-      body: _body(m, city),
+      body: body,
     );
   }
 
-  Widget _body(UsersModel m, String? city) {
-    if (m.loading && m.items.isEmpty) return const LoadingView();
-
-    if (m.error case final error?) {
-      return UsersErrorView(error: error, onRetry: m.load);
-    }
-    return _content(m, city);
-  }
-
-  Widget _content(UsersModel m, String? city) {
-    final shown = m.visibleIn(city);
-    return Column(
-      children: [
-        if (m.fromCache) StaleBanner(onRetry: m.load),
-        Expanded(child: UserList(shown)),
-      ],
-    );
-  }
+  static void _push(BuildContext context, Widget screen) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute<void>(builder: (_) => screen));
 }
