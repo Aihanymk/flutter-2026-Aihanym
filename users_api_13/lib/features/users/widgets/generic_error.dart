@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'widgets/error_view.dart';
+import 'error_view.dart';
 
 class GenericError extends StatelessWidget {
   const GenericError({super.key, this.detail});
