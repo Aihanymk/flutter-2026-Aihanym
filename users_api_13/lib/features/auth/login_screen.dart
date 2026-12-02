@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../users/users_model.dart';
+import 'auth_exception.dart';
 import 'auth_model.dart';
 
 class LoginScreen extends StatefulWidget {
