@@ -6,7 +6,7 @@ import '../profile/profile_screen.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
-import 'stale_banner.dart';
+import 'widgets/stale_banner.dart';
 import 'status_views.dart';
 import 'user.dart';
 import 'user_detail_screen.dart';
