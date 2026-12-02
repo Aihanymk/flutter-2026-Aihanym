@@ -66,12 +66,7 @@ class UsersScreen extends StatelessWidget {
   }
 
   Widget _content(UsersModel m, String? city) {
-    final shown = city == null
-        ? m.items
-        : [
-            for (final u in m.items)
-              if (u.address.city == city) u,
-          ];
+    final shown = m.visibleIn(city);
     return Column(
       children: [
         if (m.fromCache) StaleBanner(onRetry: m.load),

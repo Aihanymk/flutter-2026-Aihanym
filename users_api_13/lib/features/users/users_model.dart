@@ -14,6 +14,19 @@ class UsersModel extends ChangeNotifier {
   bool loading = false;
   bool fromCache = false;
 
+  /// Cities present in [items], sorted, without blanks. Feeds the filter.
+  List<String> get cities =>
+      {for (final u in items) u.address.city}.where((c) => c.isNotEmpty).toList()
+        ..sort();
+
+  /// The filter rule: null means "all cities".
+  List<User> visibleIn(String? city) => city == null
+      ? items
+      : [
+          for (final u in items)
+            if (u.address.city == city) u,
+        ];
+
   Future<void> load() async {
     loading = true;
     error = null;

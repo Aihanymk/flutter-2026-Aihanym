@@ -25,4 +25,22 @@ void main() {
       expect(model.loading, isFalse);
     });
   });
+
+  group('UsersModel city filter', () {
+    test('visibleIn(city) keeps only users from that city', () async {
+      final model = UsersModel(FakeUserRepository());
+      await model.load();
+
+      final shown = model.visibleIn('Wisokyburgh');
+
+      expect(shown.map((u) => u.name), ['Ervin Howell']);
+    });
+
+    test('cities are unique and sorted', () async {
+      final model = UsersModel(FakeUserRepository());
+      await model.load();
+
+      expect(model.cities, ['Gwenborough', 'Wisokyburgh']);
+    });
+  });
 }

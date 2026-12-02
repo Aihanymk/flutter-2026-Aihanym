@@ -11,10 +11,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
-    final users = context.watch<UsersModel>().items;
-    final cities = {
-      for (final u in users) u.address.city,
-    }.where((c) => c.isNotEmpty).toList()..sort();
+    final cities = context.watch<UsersModel>().cities;
     final selected = cities.contains(settings.city) ? settings.city : null;
 
     return Scaffold(
