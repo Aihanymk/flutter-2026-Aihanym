@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:http/io_client.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,10 +24,7 @@ Future<void> main() async {
   final store = SecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient(
-    IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 10)),
-    store,
-  );
+  final api = ApiClient(store);
   final repo = UserRepository(api, UsersCache());
 
   runApp(
