@@ -3,14 +3,6 @@ import 'package:flutter/material.dart';
 
 import 'widgets/error_view.dart';
 
-class LoadingView extends StatelessWidget {
-  const LoadingView({super.key});
-
-  @override
-  Widget build(BuildContext context) =>
-      const Center(child: CircularProgressIndicator());
-}
-
 class Offline extends StatelessWidget {
   const Offline({super.key, required this.onRetry});
 
