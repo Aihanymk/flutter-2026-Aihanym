@@ -8,6 +8,7 @@ import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'widgets/error_view.dart';
 import 'widgets/loading_view.dart';
+import 'widgets/offline.dart';
 import 'widgets/stale_banner.dart';
 import 'status_views.dart';
 import 'user.dart';
