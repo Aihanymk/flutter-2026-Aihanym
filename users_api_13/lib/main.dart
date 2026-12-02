@@ -9,11 +9,14 @@ import 'core/api/api_client.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
 import 'features/settings/settings_model.dart';
+// import 'features/users/fake_user_repository.dart'; // demo mode
 import 'features/users/http_user_repository.dart';
 import 'features/users/user_repository.dart';
 import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
 
+/// Composition root: the only place that chooses implementations.
+/// Everything else receives its dependencies through constructors.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -27,6 +30,7 @@ Future<void> main() async {
 
   final api = ApiClient(store);
   final UserRepository repo = HttpUserRepository(api, UsersCache());
+  // final UserRepository repo = FakeUserRepository(); // demo mode, no network
 
   runApp(
     MultiProvider(
