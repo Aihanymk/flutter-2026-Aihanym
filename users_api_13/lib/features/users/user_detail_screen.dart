@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../auth/auth_model.dart';
 import 'user.dart';
+import 'widgets/detail_tile.dart';
 
 class UserDetailScreen extends StatelessWidget {
   const UserDetailScreen({super.key, required this.user});
@@ -35,22 +36,22 @@ class UserDetailScreen extends StatelessWidget {
       appBar: AppBar(title: Text(user.name)),
       body: ListView(
         children: [
-          _Tile(Icons.person, 'Username', user.username),
-          _Tile(
+          DetailTile(Icons.person, 'Username', user.username),
+          DetailTile(
             Icons.email,
             'Email',
             user.email,
             onTap: () =>
                 _open(context, Uri(scheme: 'mailto', path: user.email)),
           ),
-          _Tile(
+          DetailTile(
             Icons.phone,
             'Phone',
             user.phone,
             onTap: () =>
                 _open(context, Uri(scheme: 'tel', path: user.phoneDigits)),
           ),
-          _Tile(
+          DetailTile(
             Icons.public,
             'Website',
             site ?? '—',
@@ -58,13 +59,13 @@ class UserDetailScreen extends StatelessWidget {
                 ? null
                 : () => _open(context, Uri.parse('https://$site')),
           ),
-          _Tile(
+          DetailTile(
             Icons.home,
             'Address',
             '${a.street}, ${a.suite}\n${a.city}, ${a.zipcode}',
           ),
-          _Tile(Icons.place, 'Geo', '${a.geo.lat}, ${a.geo.lng}'),
-          _Tile(
+          DetailTile(Icons.place, 'Geo', '${a.geo.lat}, ${a.geo.lng}'),
+          DetailTile(
             Icons.business,
             'Company',
             '${user.company.name}\n${user.company.catchPhrase}',
@@ -86,21 +87,4 @@ class UserDetailScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile(this.icon, this.label, this.value, {this.onTap});
-
-  final IconData icon;
-  final String label;
-  final String value;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    leading: Icon(icon),
-    title: Text(label),
-    subtitle: Text(value),
-    onTap: onTap,
-  );
 }
