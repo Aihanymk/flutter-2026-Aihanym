@@ -6,10 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/api/api_client.dart';
+import 'core/env.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
 import 'features/settings/settings_model.dart';
-// import 'features/users/fake_user_repository.dart'; // demo mode
+import 'features/users/fake_user_repository.dart';
 import 'features/users/http_user_repository.dart';
 import 'features/users/user_repository.dart';
 import 'features/users/users_cache.dart';
@@ -28,9 +29,10 @@ Future<void> main() async {
   final store = SecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient(store);
-  final UserRepository repo = HttpUserRepository(api, UsersCache());
-  // final UserRepository repo = FakeUserRepository(); // demo mode, no network
+  final api = ApiClient(store, host: Env.host);
+  final UserRepository repo = Env.useFakes
+      ? FakeUserRepository()
+      : HttpUserRepository(api, UsersCache());
 
   runApp(
     MultiProvider(
