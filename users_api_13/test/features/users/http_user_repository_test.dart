@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,7 @@ import 'package:users_api_13/features/users/http_user_repository.dart';
 import 'package:users_api_13/features/users/users_cache.dart';
 
 import '../../fakes/fake_secure_store.dart';
+import '../../fixtures/user1_json.dart';
 
 /// A real HttpUserRepository whose "network" is a function.
 /// This is why ApiClient accepts an http.Client in its constructor.
@@ -40,6 +42,19 @@ void main() {
         repo.getById(1),
         throwsA(isA<NoConnectionException>()),
       );
+    });
+  });
+
+  group('HttpUserRepository: server contract — Level 5', () {
+    test('lat as a number → BadResponseException, not a crash', () async {
+      final broken = jsonDecode(user1Json) as Map<String, dynamic>;
+      final address = broken['address'] as Map<String, dynamic>;
+      (address['geo'] as Map<String, dynamic>)['lat'] = -37.3159;
+      final repo = repoWith(
+        (_) async => http.Response(jsonEncode([broken]), 200),
+      );
+
+      await expectLater(repo.getAll(), throwsA(isA<BadResponseException>()));
     });
   });
 }
