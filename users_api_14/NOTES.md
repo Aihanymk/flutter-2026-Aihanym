@@ -28,13 +28,24 @@ the store can tell the split APKs apart.
 - The keystore was created with
   `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`,
   outside the project folder.
-- **Backup:** `<where the copy is, for example iCloud Drive / USB drive>` (the password is not written here).
+- **Backup:** `iCloud Drive` (the password is not written here).
 - `git status` shows neither `android/key.properties` nor the `.jks`: both are ignored.
 
 `keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk`:
 
 ```
-<paste the output: it must show your name/organisation, not "Android Debug">
+`keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk`
+prints "Not a signed jar file": this APK is signed only with APK Signature
+Scheme v2/v3 (minSdk ≥ 24, so there is no v1 JAR signature that keytool can
+read). `apksigner verify --print-certs` shows the real signer:
+
+```
+Signer #1 certificate DN: CN=Aihanym Kinayatova, OU=kbtu, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+Signer #1 certificate SHA-256 digest: f248d5d8d7a680e57e2c5f32f35cd86740fb4ac2e093ccf6a4c16812c6eb5137
+```
+
+It matches the fingerprint of `upload` in `~/upload-keystore.jks`, so the
+release is signed with my key, not "Android Debug".
 ```
 
 **If I had committed the key and the applicationId:** a classmate could build
@@ -101,8 +112,12 @@ you. I put the line back.
 
 | Build | Size |
 |---|---|
-| `flutter build apk --debug` | `<… MB>` |
-| `app-arm64-v8a-release.apk` (split, obfuscated) | `<… MB>` |
+| `flutter build apk --debug` | 156 MB |
+| `app-arm64-v8a-release.apk` (split, obfuscated) | 18.2 MB |
+
+Release is ~8× smaller: no debug engine (JIT, observatory), only one CPU
+architecture per APK, tree-shaken icons (MaterialIcons 1.6 MB → 4.5 KB),
+obfuscated code with the debug info moved out to `symbols/`.
 
 The arm64 APK and `symbols/` are archived together in
 `releases/1.0.1+2/` (gitignored: symbols belong to this exact build).
