@@ -7,8 +7,8 @@ class SettingsModel extends ChangeNotifier {
     required this._dark,
     required this._city,
     required this._avatarPath,
-    String? devHost,
-  }) : _devHost = devHost;
+    this._devHost,
+  });
 
   final SharedPreferencesAsync _prefs;
   bool _dark;

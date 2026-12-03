@@ -19,9 +19,8 @@ class ApiClient {
     this.host = 'jsonplaceholder.typicode.com',
   }) : _client = client ?? _defaultClient();
 
-  static http.Client _defaultClient() => IOClient(
-    HttpClient()..connectionTimeout = const Duration(seconds: 10),
-  );
+  static http.Client _defaultClient() =>
+      IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 10));
 
   final http.Client _client;
   final SecureStore _store;

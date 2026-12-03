@@ -16,7 +16,9 @@ class UsersModel extends ChangeNotifier {
 
   /// Cities present in [items], sorted, without blanks. Feeds the filter.
   List<String> get cities =>
-      {for (final u in items) u.address.city}.where((c) => c.isNotEmpty).toList()
+      {for (final u in items) u.address.city}
+          .where((c) => c.isNotEmpty)
+          .toList()
         ..sort();
 
   /// The filter rule: null means "all cities".

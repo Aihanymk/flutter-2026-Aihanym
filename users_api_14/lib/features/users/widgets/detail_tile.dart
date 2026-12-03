@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
 
 class DetailTile extends StatelessWidget {
-  const DetailTile(
-    this.icon,
-    this.label,
-    this.value, {
-    super.key,
-    this.onTap,
-  });
+  const DetailTile(this.icon, this.label, this.value, {super.key, this.onTap});
 
   final IconData icon;
   final String label;
