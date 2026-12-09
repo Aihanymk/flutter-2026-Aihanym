@@ -16,7 +16,7 @@ A StatelessWidget only draws what its constructor gives it. A StatefulWidget has
 ### 2. What is BuildContext?
 BuildContext is the widget's position in the tree, and a widget uses it to find things above it. `catalogue_screen.dart` calls `context.watch<CatalogueModel>()`, which walks up to the `MultiProvider` in `main.dart`. Deeper: a context from above a provider cannot see that provider; that is `ProviderNotFoundException`. It is why `MultiProvider` wraps the whole `App`, and why `CountryDetailModel` gets its own `ChangeNotifierProvider` inside the route in `app.dart`.
 
-### 3. The State lifecycle: initState, build, dispose
+### 3. The State lifecycle: initState, build, dispose ★
 `initState` runs once when the State is created, `build` runs on every rebuild, and `dispose` runs once when the State leaves the tree. `TripFormScreen` disposes its three controllers in `dispose()`, and `SearchField` cancels its debounce `Timer` there. Deeper: `initState` runs inside the first build. My `HomeScreen` called `load()` there, the model notified straight away, and Flutter threw "setState() called during build". The fix was `WidgetsBinding.instance.addPostFrameCallback` (see `docs/trace.md`).
 
 ### 4. What does setState do, and when not to use it?
@@ -38,12 +38,12 @@ A `Future` is a value that arrives later, and `await` pauses the async function,
 A Future delivers one value once; a Stream delivers many values over time. Every request in my app returns one response, so I use Futures, and `ChangeNotifier` is my "many updates" channel. Deeper: search is a stream of keystrokes in disguise. I debounce it with a `Timer` in `search_field.dart`, and `CatalogueModel` numbers each request (`_generation`) so a slow answer for "ja" can never overwrite a fast one for "jap".
 
 ### 10. Provider: watch, read, select
-`watch` subscribes and rebuilds on every change, `read` gets the model once without subscribing, and `select` subscribes to one value only. `trips_screen.dart` uses `watch` in `build`, the Save button uses `read` in its callback, and `trips_badge_icon.dart` uses `context.select((TripsModel m) => m.count)`. Deeper: with `select`, the badge rebuilds only when the count changes, not on every loading flag. `read` in `build` gives a stale UI, and `watch` in `onPressed` throws an assertion.
+Provider is built on `InheritedWidget`: it puts a model into the tree, and `watch` subscribes to it and rebuilds on every change, `read` gets it once without subscribing, and `select` subscribes to one value only. `trips_screen.dart` uses `watch` in `build`, the Save button uses `read` in its callback, and `trips_badge_icon.dart` uses `context.select((TripsModel m) => m.count)`. Deeper: `watch` is `dependOnInheritedWidgetOfExactType` underneath, so it only works in `build`; `read` in `build` gives a stale UI, and with `select` the badge rebuilds only when the count changes.
 
 ### 11. ChangeNotifier and notifyListeners
 A `ChangeNotifier` is a plain Dart class that holds state and calls `notifyListeners()` to make its watchers rebuild. `CatalogueModel.load()` sets `loading = true`, notifies, awaits the repository, then sets `items` or `error` and notifies again in `finally`. Deeper: the model has no `BuildContext` and no Material import, so it is tested with plain `test()` in `catalogue_model_test.dart`, and `tool/check_layers.sh` keeps it that way. It also has a `_disposed` flag, so a late answer never notifies a dead model.
 
-### 12. Navigation and passing data
+### 12. Navigation and passing data ★
 `Navigator.push` puts a route on the stack, `pop` removes it, and a value given to `pop` comes back to the `await` that pushed it. `trips_screen.dart` awaits `pushNamed<Trip>(Routes.tripForm, arguments: TripFormArgs.edit(trip))`, and the form pops the trip the server saved. Deeper: named routes go through one `onGenerateRoute` switch in `app.dart`, and arguments are a typed class (`TripFormArgs.edit / .newFor / .empty`), not a loose `Map`. `PopScope` stops Back when the form has unsaved changes.
 
 ### 13. HTTP requests and error handling
@@ -53,9 +53,9 @@ I send requests with the `http` package, only from `core/api/api_client.dart`, a
 `jsonDecode` turns `2500` into an `int` and `2500.5` into a `double`, so `json['budget'] as double` crashes on a whole number. In `trip.dart` I read `json.number('budget')`, which is `field<num>(key).toDouble()` in `core/api/json_fields.dart`. Deeper: on Flutter web, int and double are both JavaScript numbers, so this bug never shows in Chrome and only appears on a phone. MockAPI sends exactly `2500`.
 
 ### 15. Null safety: `?`, `!`, `late`, `required`
-A type can be null only if it says so with `?`, and the compiler checks every use. `Trip.id` is `String?` because a new trip has no id until the server gives one, and `notes` is optional. Deeper: every `!` is a promise the compiler cannot check. I have one, `end!` in `validateEndDate`, safe because the line above returned on null. Writing `if (end == null) return …` instead would let the compiler prove it, with no `!`.
+A type can be null only if it says so with `?`, and after a null check the compiler promotes it to the non-null type; `?.` calls only on a non-null value and `??` gives a default. In `trip_form_screen.dart`, `_original?.notes ?? ''` fills the notes field for a new and an edited trip alike; `required` marks named parameters that must be passed, and `late final _controller` in `search_field.dart` is created on first use. Deeper: promotion works only on local variables, not on fields, so a field is copied into a local first (`final error = m.error;`) or matched with `if (m.error case final error?)`, and that is how I avoid `!`.
 
-### 16. Where to store data
+### 16. Where to store data ★
 Small settings go to `shared_preferences`, secrets to `flutter_secure_storage`, and larger data to a file in the folder `path_provider` gives. In my app: theme, default region and avatar path in `SettingsModel`; the token in `core/storage/secure_store.dart` (Keychain / Keystore); the last country list in `file_countries_cache.dart`. Deeper: the cache is in the documents folder, not the temporary one, which the system may clear. shared_preferences is plain text, so a token there could be read from a backup.
 
 ### 17. Forms and validation
@@ -74,8 +74,12 @@ A plugin is a Dart package with native Android/iOS code behind it, and a dangero
 
 ## Checked against the slides
 
-- Wrong or vague: <numbers, and what was missing>
-- Starred ★ in the pair practice: <numbers>
+- Wrong or vague:
+  - **10**: the slides also ask what Provider is built on (`InheritedWidget`, and `watch` = `dependOnInheritedWidgetOfExactType`); my first answer covered only the three methods. Rewritten above.
+  - **15**: the slides stress type promotion and the `?.` / `??` operators; `late` and `required` are only mentioned. My first answer was mostly about `!`. Rewritten above.
+- Starred ★ in the pair practice: **3**, **12**, **16**.
+  - 3 and 16: over 40 seconds, because I listed every place in the project (TripFormScreen, SearchField, HomeScreen; all three storages). Fix: name one place, then go one level deeper.
+  - 12: started with "it depends: forward to a new screen or back on pop". Fix: say the definition first; the two directions are the second sentence.
 
 ---
 
