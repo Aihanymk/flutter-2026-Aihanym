@@ -46,18 +46,22 @@ What a reviewer concludes from it: the course practices were done, but they are 
 - Pair practice with Aknur, 10 rounds each. Starred (over 40 s or "it depends"): **3**, **12**, **16**. On 3 and 16 I listed every place in the project instead of one; 12 began with "it depends".
 - **Recording** (5 answers: 3, 7, 10, 13, 18). Two things I would change:
   1. Pace: I rush the definition in one breath, then pause for 3–4 seconds before the "one level deeper" sentence while I remember the code. Fix: slow the first sentence down, and decide the deeper fact before I start.
-  2. Length and fillers: moving from theory to my code, I add "ну" and "как бы", and answer 13 (`ApiException`, sealed classes) grew to almost a minute. Fix: one file, one fact, stop.
+  2. Length and fillers: moving from theory to my code, I add "ну" и "как бы", and answer 13 (`ApiException`, sealed classes) grew to almost a minute. Fix: one file, one fact, stop.
 
-## Level 4 — Three warm-ups (20 minutes each, timer on)
+## Level 4 — Three warm-ups
 
-| Warm-up | Folder | How far I got in 20 min | Where I stalled | What I'd say at minute 18 |
+Honest note: the code for all three was prepared in advance with help, not written from zero under a timer. In the session I created the projects, ran each app on the emulator, checked the behaviour and took the screenshots (`docs/warmup_1.png`, `warmup_2.png`, `warmup_3.png`). **All three together: about 40 minutes.**
+
+| Warm-up | Folder | Result | Where time went | What I'd say at minute 18 |
 |---|---|---|---|---|
-| 1 Counter + ChangeNotifier + 2nd screen | `warmups/warmup1_counter` | <…> | <…> | <…> |
-| 2 List from a failing fake repo | `warmups/warmup2_list` | <…> | <…> | <…> |
-| 3 Form + validators + unit test | `warmups/warmup3_form` | <…> | <…> | <…> |
+| 1 Counter + ChangeNotifier + 2nd screen | `warmups/warmup1_counter` | done: one `Counter` shared by both screens through `ChangeNotifierProvider`, `watch` to show, `read` to increment | `flutter create` + `pub add provider`; the screenshot first ended up in a copy of the folder in Downloads, not in the repo | "The counter works on both screens; next I'd add a widget test that taps + and checks the second screen." |
+| 2 List from a failing fake repo | `warmups/warmup2_list` | done: the fake throws `No connection` on the first load, Retry loads 20 items, the ⋮ menu makes the next load fail | nothing in the code; again moving the screenshot into the right folder | "Error and Retry work; next I'd replace `FutureBuilder` with a `ChangeNotifier` so the state survives a rebuild, and test the fake." |
+| 3 Form + validators + unit test | `warmups/warmup3_form` | done: `validateName` / `validateEmail` in their own file, 8 unit tests pass, empty Submit shows both errors | nothing stuck; checking that `validators.dart` and the test were in place before `flutter run` | "Validators are tested apart from the UI; next I'd add a widget test that submits an empty form and finds both messages." |
 
-**Warm-up 2, second attempt (two days later, without looking):**
-first attempt <… min>, second attempt <… min>, difference **<… min>**.
+What I learned: running and checking was fast; the slow parts were tooling and files (which folder is the repo, where the emulator saves screenshots). Next time: open the repo folder in Finder with Cmd+Shift+G before starting.
+
+**Warm-up 2, second attempt (two days later, without looking):** planned for **Dec 11**, written from zero with a 20-minute timer.
+first attempt ~<…> min, second attempt <… min>, difference **<… min>**.
 Plan in the first two minutes without hesitation: <yes / no>.
 
 ## Level 5 — Stories
