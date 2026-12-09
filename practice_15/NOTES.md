@@ -5,12 +5,13 @@
 ## Level 1 — Ninety seconds on GitHub
 
 **Profile:** github.com/Aihanymk
-- [ ] real name, photo, bio "Flutter developer · KBTU · 2026"
-- [ ] pinned: `travel-planner` (Lab 2) and `flutter-2026-Aihanym` (all practices)
+- [x] real name and bio "Flutter developer · KBTU · 2026"
+- [ ] photo: still the default avatar
+- [x] pinned: `meal-planner` (final project) and `travel-planner` (Lab 2), both with descriptions
 
 **Lab 2 repository:** [github.com/Aihanymk/travel-planner](https://github.com/Aihanymk/travel-planner)
-- [ ] description: "Flutter REST client: countries from REST Countries, my trips on MockAPI, offline cache, signed Android release"
-- [ ] topics: `flutter`, `dart`, `provider`
+- [x] description: "Flutter REST client: countries from REST Countries, my trips on MockAPI, offline cache, signed Android release"
+- [x] topics: `flutter`, `dart`, `provider`
 - [x] public; the README in the starter order: one sentence, two screenshots (catalogue, offline), run lines with `USE_FAKES`, architecture in five lines, 42 tests, team table, decisions
 - [x] tree: `lib/core`, `lib/features`, `test` at the top; no `build/`, no `key.properties`, no `.jks`
 - [x] no secrets in history: `git log --all --diff-filter=A --name-only --pretty=format: | grep -e jks -e key.properties -e keys.local` prints only `android/key.properties.example`
@@ -19,16 +20,17 @@
 
 **About the history.** The repository was made near the end, so most commits are from a few days, and `git log --oneline` reads like a plan only from there on. I cannot rewrite that now; the 12 Decisions in the README tell the plan instead. Next project: its own repository from day one, a branch and a PR per feature.
 
-**Contribution graph:** <what the last two months look like, e.g. "commits on the day of each practice" or "one push per week">.
-What a reviewer concludes from it: <…>
+**Contribution graph:** 76 contributions in the last year. Almost empty until late November: one day in February, one in September; then a dense block in the last two weeks of November and early December (four new repositories on Dec 3–8, 44 commits in December, pull requests in a team project).
+What a reviewer concludes from it: the course practices were done, but they are not visible as steady work; most of the history is a short burst at the end. Next time: commit each practice on the day I do it, with my own email, so the graph shows the semester.
 
 **My profile, 90 seconds, private window:**
-- saw: <…>
-- did not see / had to search for: <…>
+- saw: my name and bio "Flutter developer · KBTU · 2026"; two pinned repositories with clear descriptions (meal-planner and travel-planner, both Dart); December activity with pull requests in kassymkuralay/bis-project (one with 2 review comments).
+- did not see / had to search for: there is no photo (the default avatar), no location and no links; the course repository flutter-2026-Aihanym is not pinned, so the practices are one click further; and my personal website and smart-campus-room-checker are visible in the activity but not explained anywhere on the profile.
 
-**Classmate's profile (<name>), 90 seconds:**
-- saw: <…>
-- what I would ask them first (three sentences): <…>
+**Classmate's profile (Kassym Gulnaz, @gu1nazz), 90 seconds:**
+- saw: a real photo, name and pronouns; bio "KBTU`28 Flutter developer · KBTU · 2026", location KBTU, LinkedIn and Telegram links; two pinned repositories: flutter-2026-Gulnaz (with a clear description: practices 11–15 and Lab 2 Reading Tracker, offline cache, tests, signed APK) and java_oop; 180 contributions in the last year, spread over Sep–Nov and a busy December (76 commits, 62 of them in the Flutter repo), plus a pull request to a classmate's team project.
+- did not see / had to search for: Lab 2 has no repository of its own, so the Reading Tracker is hidden inside the course repository and I could not see its README or screenshots from the profile; java_oop has no description; the bio repeats "KBTU" and has a stray backtick in "KBTU`28".
+- what I would ask them first (three sentences): Your Reading Tracker lives inside the course repository — how do I run just that app, and would you move it into its own repository with screenshots in the README? You opened a pull request in bis-project that got two comments — what did the reviewers ask you to change, and did you agree? And what is java_oop, since it is pinned but has no description?
 
 ## Level 2 — CV
 
@@ -60,4 +62,20 @@ Plan in the first two minutes without hesitation: <yes / no>.
 
 ## Level 5 — Stories
 
-The three stories are in `INTERVIEW.md`. Told to the group: <which one>, timed <… s>.
+The three stories are in `INTERVIEW.md`. Told to the group: **the bug story** (emoji that broke the decoder), in five beats:
+
+1. **Symptom:** two of 37 tests failed with "Contains invalid characters".
+2. **Wrong first guess:** the test fixture was broken; I wanted to delete the 🇰🇿 and ₸ from it.
+3. **What found it:** the stack trace pointed into Latin-1 inside `package:http`; `response.body` falls back to Latin-1 when the server sends no charset, so the real app would have shown garbage.
+4. **The fix:** `jsonDecode(utf8.decode(response.bodyBytes))`, and tests send bytes, like a server.
+5. **The habit:** real non-ASCII data in test fixtures, and I read the trace before I "fix" a test.
+
+**Timed: about 2 minutes.** The aim was 50–70 seconds, so it was about twice too long: I explained every beat in detail instead of one sentence each.
+
+The group asked:
+- "If the server sends another encoding, won't `utf8.decode` crash? Did you pass `allowMalformed: true`?" — No, on purpose. JSON between systems must be UTF-8 (RFC 8259), so anything else is a broken answer. `utf8.decode` throws `FormatException`, `ApiClient.decode` turns it into `BadResponseException`, and the screen shows "Unexpected data" with Retry. `allowMalformed` would silently show `�` instead of an error.
+- "Why not add `Content-Type: application/json; charset=utf-8` in the test instead of switching to `bodyBytes`?" — Because the test would pass and the app would stay broken: a real server may send no charset, and `response.body` would fall back to Latin-1. The fix belongs in the app (always UTF-8 from bytes); the test sends bytes with no charset header on purpose, which is exactly the dangerous case.
+
+What I would tell differently:
+1. One sentence per beat, five beats, one minute; details only when someone asks.
+2. Put the "header" answer inside beat 4 ("I fixed the app, not the test: adding a charset header would hide the bug"), since it is the first thing developers ask.
