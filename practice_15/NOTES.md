@@ -33,16 +33,18 @@ What a reviewer concludes from it: <…>
 ## Level 2 — CV
 
 - `docs/cv.pdf`: one page, the project paragraph with a link, skills split into "keep" and "learning" (`docs/cv.md` is its source text). No LinkedIn yet.
-- A person who hires developers (<role>) would ask first: "<…>"
-- A person who does not (<who>) would ask first: "<…>"
+- A person who hires developers (a Flutter developer I know, middle/team lead) would ask first: "Your CV says sealed error types and 42 tests in Travel Planner. Explain simply how you isolated the network layer, so the tests run without internet and check specific errors like a 401 or a timeout."
+  - My answer: the repositories sit behind interfaces, and `ApiClient` takes an `http.Client` in its constructor; the tests give it a `MockClient` that returns 401, 500, or throws a `SocketException` or `TimeoutException`, and the sealed `ApiException` makes each case a separate type the test can expect.
+- A person who does not (my younger sister, not in IT) would ask first: "What does a signed, obfuscated Android release mean, and why does an app need a demo mode without internet if everyone has a connection?"
+  - What it taught me: the CV line is written for developers. For everyone else it needs one plain sentence: "the app is ready to install and update like a store app, and it can be shown anywhere, even with no Wi-Fi in the exam room".
 
 ## Level 3 — Twenty questions
 
-- Written in `INTERVIEW.md`. Checked against the slides; wrong or vague: <numbers and what was missing>
-- Pair practice with <name>, 10 rounds each. Starred (over 40 s or "it depends"): <numbers>
-- **Recording** (5 answers: <numbers>). Two things I would change:
-  1. <a filler word / a silence / a definition that turned into a paragraph>
-  2. <…>
+- Written in `INTERVIEW.md`. Checked against the slides; wrong or vague: **10** (missed that Provider is built on `InheritedWidget`) and **15** (the slides stress type promotion, `?.` and `??`; I talked mostly about `!`). Both rewritten.
+- Pair practice with Aknur, 10 rounds each. Starred (over 40 s or "it depends"): **3**, **12**, **16**. On 3 and 16 I listed every place in the project instead of one; 12 began with "it depends".
+- **Recording** (5 answers: 3, 7, 10, 13, 18). Two things I would change:
+  1. Pace: I rush the definition in one breath, then pause for 3–4 seconds before the "one level deeper" sentence while I remember the code. Fix: slow the first sentence down, and decide the deeper fact before I start.
+  2. Length and fillers: moving from theory to my code, I add "ну" and "как бы", and answer 13 (`ApiException`, sealed classes) grew to almost a minute. Fix: one file, one fact, stop.
 
 ## Level 4 — Three warm-ups (20 minutes each, timer on)
 
